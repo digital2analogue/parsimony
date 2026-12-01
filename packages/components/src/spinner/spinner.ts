@@ -31,6 +31,7 @@ export class RrSpinner extends LitElement {
       width: 24px;
       height: 24px;
       animation: rr-spin 0.8s linear infinite;
+      color: var(--color-foreground-action);
     }
 
     /* A frozen arc still reads as "busy" (plus the aria-label); the rotation
@@ -38,7 +39,7 @@ export class RrSpinner extends LitElement {
     @media (prefers-reduced-motion: reduce) {
       svg {
         animation: none;
-      color: var(--color-foreground-action);
+      }
     }
 
     :host([size='sm']) svg {

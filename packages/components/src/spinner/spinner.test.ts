@@ -9,6 +9,32 @@ function createSpinner(): RrSpinner {
   return el;
 }
 
+describe('rr-spinner styles', () => {
+  // Regression: a dropped `}` once left the reduced-motion block open, so the
+  // size variants, the keyframes, the track/arc strokes and .sr-only all only
+  // applied under `reduce` — everyone else saw a black disc and the word
+  // "Loading". Shipped from July to December 2026 and was baked into the
+  // visual baseline, so no test caught it.
+  function reduceBlock(css: string): string {
+    const start = css.indexOf('@media (prefers-reduced-motion: reduce)');
+    expect(start).toBeGreaterThan(-1);
+    let depth = 0;
+    for (let i = css.indexOf('{', start); i < css.length; i++) {
+      if (css[i] === '{') depth++;
+      if (css[i] === '}' && --depth === 0) return css.slice(start, i + 1);
+    }
+    throw new Error('reduced-motion block is never closed');
+  }
+
+  it('reduced-motion block only stops the animation', async () => {
+    const { RrSpinner } = await import('./spinner.js');
+    const block = reduceBlock(RrSpinner.styles.cssText);
+    for (const leaked of ['@keyframes', 'size=', '.track', '.arc', '.sr-only', 'color:']) {
+      expect(block, `"${leaked}" is nested inside the reduced-motion block`).not.toContain(leaked);
+    }
+  });
+});
+
 describe('rr-spinner', () => {
   beforeEach(() => {
     document.body.innerHTML = '';
