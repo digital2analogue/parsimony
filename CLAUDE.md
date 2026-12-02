@@ -231,8 +231,8 @@ mcp package (still scoped `@riverromney`) is not published yet.
     `get_rule(id)` — the hard/soft rules, each carrying a **`verify` mode** (#189):
     `lint` (a detector in `scripts/rules.mjs` catches it), `gate` (a `validate` check),
     `schema` (structurally impossible), or `manual` (**no automated check** — the reader's
-    judgement is the only thing enforcing it; 12 of the 18 rules are `manual`, which is the
-    honest picture, not an oversight). A rule claiming `lint` without a detector fails the
+    judgement is the only thing enforcing it; 11 of the 18 rules are `manual` as of
+    2026-12-02, which is the honest picture, not an oversight). A rule claiming `lint` without a detector fails the
     test suite, in both directions. Component metas cite these by id in `rules[]`; `find_decision(topic)` / `get_decision(id)` —
     the decision log (dated entries + archived ADR D-NN log).
   - Brand awareness (from `tokens/brands/*.tokens.json`): `get_brand(brand)` — a

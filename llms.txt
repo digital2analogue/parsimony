@@ -1,6 +1,6 @@
 # Parsimony
 
-> River Romney's cross-site design system: DTCG design tokens (dark-first, phosphor-green, 4 brands) built with Style Dictionary, 21 framework-agnostic Lit web components (`rr-*`), and an MCP server exposing the whole system to agents. Published as `@digital2analogue2/parsimony` (token CSS) and `@digital2analogue2/parsimony-components` (components) on npm.
+> River Romney's cross-site design system: DTCG design tokens (dark-first, phosphor-green, 4 brands) built with Style Dictionary, framework-agnostic Lit web components (`rr-*`), and an MCP server exposing the whole system to agents. Published as `@digital2analogue2/parsimony` (token CSS) and `@digital2analogue2/parsimony-components` (components) on npm.
 
 Hard constraints for any generated UI: no hex literals (use `var(--color-*)`), never reference `--primitive-*` tokens, never fabricate token names, all text/background pairs must hold WCAG AA, accent green signals interactivity only.
 
@@ -13,12 +13,12 @@ Hard constraints for any generated UI: no hex literals (use `var(--color-*)`), n
 
 ## Component contracts
 
-- [design-system.json](design-system.json): machine-readable contracts for all 21 components — props, slots, events, tokens used, a11y, rules, examples (generated from source; never stale)
+- [design-system.json](design-system.json): machine-readable contracts for every component — props, slots, events, tokens used, a11y, rules, examples (generated from source; never stale)
 - [docs/components/](docs/components/): per-component MDX — generated contract tables plus authored overviews and usage judgment (e.g. [rr-button](docs/components/rr-button.mdx), [rr-select](docs/components/rr-select.mdx), [rr-toggle](docs/components/rr-toggle.mdx))
 
 ## Tokens
 
-- [tokens/](tokens/): DTCG source of truth — primitives, semantic roles, component-scoped, brand overrides
+- [tokens/](tokens/): DTCG source of truth — primitives, semantic roles, brand overrides (two tiers; the component tier was deleted in #114)
 - [build/css/](build/css/): built per-brand CSS custom properties (generated; consumers install the npm package instead)
 
 ## Tooling
