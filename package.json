@@ -37,13 +37,13 @@
     "baselines:drop": "node scripts/drop-baselines.mjs"
   },
   "devDependencies": {
-    "@vitest/ui": "^4.1.11",
+    "@vitest/ui": "^5.1.2",
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "husky": "^9.1.7",
     "lint-staged": "^17.6.0",
     "style-dictionary": "^5.5.5",
-    "vitest": "^4.1.9"
+    "vitest": "^5.1.2"
   },
   "lint-staged": {
     "*.mjs": "prettier --write"
