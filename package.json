@@ -41,8 +41,8 @@
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.0",
-    "style-dictionary": "^5.5.5",
+    "lint-staged": "^17.6.3",
+    "style-dictionary": "^5.8.0",
     "vitest": "^5.1.2"
   },
   "lint-staged": {
